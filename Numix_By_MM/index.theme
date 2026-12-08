@@ -1,10 +1,13 @@
 [Desktop Entry]
 Type=X-GNOME-Metatheme
-Name=Numix
-Comment=A modern flat theme
+Name=Numix_By_MM
+Comment=A modern flat theme with the Manjaro green accent
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
-GtkTheme=Numix
-MetacityTheme=Numix
+GtkTheme=Numix_By_MM
+MetacityTheme=Numix_By_MM
+XfwmTheme=Numix_By_MM
+IconTheme=Vertex-Maia
+CursorTheme=default
 ButtonLayout=:minimize,maximize,close

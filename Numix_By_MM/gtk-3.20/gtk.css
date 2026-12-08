@@ -1,1 +1,13 @@
-@import url("resource:///org/numixproject/gtk-3.20/dist/gtk.css");
+/* Numix_By_MM - GTK 3.24 / Xfce 4.20 entry point.
+ *
+ * Upstream loads the stylesheet out of gtk.gresource via
+ * resource:///org/numixproject/gtk-3.20/dist/gtk.css. The resource cannot be
+ * edited without glib-compile-resources, so load the identical, plain-text
+ * stylesheet from dist/ instead. Relative asset urls ("../assets/*.svg")
+ * resolve to the same gtk-3.20/assets directory either way.
+ *
+ * dist/xfce-4.20.css is our layer: Xfce panel / whiskermenu / notifyd /
+ * Thunar styling plus the GTK 3.24 widget fixes the 2016 stylesheet needs.
+ */
+@import url("dist/gtk.css");
+@import url("dist/xfce-4.20.css");

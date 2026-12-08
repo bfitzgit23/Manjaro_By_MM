@@ -1,0 +1,5 @@
+/* BleuFear is a dark-only theme: the dark variant is the same sheet.
+ * Kept as a separate file because GTK looks for gtk-dark.css when an
+ * application asks for the dark variant.
+ */
+@import url("gtk.css");

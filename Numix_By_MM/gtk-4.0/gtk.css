@@ -1,0 +1,255 @@
+/* Numix_By_MM - GTK 4 layer (light)
+ *
+ * GTK4 does not inherit colour tokens from the GTK3 sheet, so this file is
+ * self-contained. It gives plain GTK4/GTK4-Xfce apps the Numix look in the
+ * Manjaro green (#0cef0a, from whiskermenu_manjaro1.png).
+ * libadwaita apps keep their own stylesheet by design; use
+ * `gsettings set org.gnome.desktop.interface color-scheme prefer-light`
+ * if a GTK4 app looks unstyled.
+ */
+
+@define-color theme_bg_color #eeeeee;
+@define-color theme_fg_color #555555;
+@define-color theme_base_color #ffffff;
+@define-color theme_text_color #333333;
+@define-color accent_bg_color #0cef0a;
+@define-color accent_fg_color #1c1c1c;
+@define-color accent_color #0bcf09;
+@define-color theme_selected_bg_color #0cef0a;
+@define-color theme_selected_fg_color #1c1c1c;
+@define-color borders shade(@theme_bg_color, 0.82);
+@define-color theme_unfocused_fg_color mix(#555555, #eeeeee, 0.5);
+
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar,
+.titlebar {
+    min-height: 34px;
+    padding: 0 6px;
+    border-bottom: 1px solid @borders;
+    background-color: shade(@theme_bg_color, 1.04);
+    color: @theme_fg_color;
+}
+
+headerbar:backdrop {
+    background-color: @theme_bg_color;
+    color: @theme_unfocused_fg_color;
+}
+
+button {
+    min-height: 24px;
+    padding: 3px 10px;
+    border: 1px solid shade(@theme_bg_color, 0.75);
+    border-radius: 3px;
+    background-color: shade(@theme_bg_color, 1.03);
+    color: @theme_fg_color;
+}
+
+button:hover {
+    background-color: shade(@theme_bg_color, 0.96);
+}
+
+button:active,
+button:checked {
+    background-color: shade(@theme_bg_color, 0.9);
+}
+
+button:disabled {
+    color: mix(@theme_fg_color, @theme_bg_color, 0.5);
+    background-color: @theme_bg_color;
+}
+
+button.suggested-action {
+    border-color: @accent_color;
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+button.destructive-action {
+    border-color: #c62828;
+    background-color: #f44336;
+    color: #ffffff;
+}
+
+entry,
+spinbutton,
+searchentry {
+    min-height: 26px;
+    padding: 2px 8px;
+    border: 1px solid @borders;
+    border-radius: 3px;
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+entry:focus-within,
+spinbutton:focus-within {
+    border-color: @accent_color;
+}
+
+textview text {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+selection,
+*:selected,
+treeview:selected,
+row:selected,
+listview row:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+checkbutton check {
+    min-width: 14px;
+    min-height: 14px;
+    border: 1px solid shade(@theme_bg_color, 0.6);
+    border-radius: 2px;
+    background-color: @theme_base_color;
+}
+
+checkbutton check:checked {
+    border-color: @accent_color;
+    background-color: @accent_bg_color;
+}
+
+radiobutton radio {
+    min-width: 14px;
+    min-height: 14px;
+    border: 1px solid shade(@theme_bg_color, 0.6);
+    border-radius: 50%;
+    background-color: @theme_base_color;
+}
+
+radiobutton radio:checked {
+    border-color: @accent_color;
+    background-color: @accent_bg_color;
+}
+
+switch {
+    border-radius: 12px;
+    background-color: shade(@theme_bg_color, 0.85);
+}
+
+switch:checked {
+    background-color: @accent_bg_color;
+}
+
+switch slider {
+    border-radius: 10px;
+    background-color: @theme_base_color;
+}
+
+scale highlight {
+    background-color: @accent_bg_color;
+}
+
+scale slider {
+    background-color: @theme_base_color;
+    border: 1px solid @borders;
+}
+
+progressbar trough {
+    background-color: shade(@theme_bg_color, 0.85);
+}
+
+progressbar progress {
+    background-color: @accent_bg_color;
+}
+
+levelbar block.filled {
+    background-color: @accent_bg_color;
+}
+
+scrollbar slider {
+    min-width: 8px;
+    min-height: 8px;
+    border-radius: 4px;
+    background-color: shade(@theme_bg_color, 0.7);
+}
+
+scrollbar slider:hover {
+    background-color: @accent_bg_color;
+}
+
+popover,
+popover.background,
+menu,
+.menu {
+    padding: 2px;
+    border: 1px solid @borders;
+    border-radius: 3px;
+    background-color: @theme_base_color;
+    color: @theme_fg_color;
+}
+
+popover modelbutton,
+menu menuitem {
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+popover modelbutton:hover,
+menu menuitem:hover {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+notebook > header {
+    background-color: @theme_bg_color;
+}
+
+notebook > header > tabs > tab:checked {
+    box-shadow: inset 0 -2px @accent_bg_color;
+}
+
+tooltip,
+tooltip.background {
+    border-radius: 3px;
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+tooltip label {
+    color: @theme_fg_color;
+}
+
+infobar.info {
+    background-color: mix(@accent_bg_color, @theme_base_color, 0.85);
+}
+
+infobar.warning {
+    background-color: mix(#ef6c00, @theme_base_color, 0.75);
+}
+
+infobar.error {
+    background-color: mix(#f44336, @theme_base_color, 0.75);
+}
+
+link,
+button.link {
+    color: @accent_color;
+}
+
+.dim-label {
+    color: mix(@theme_fg_color, @theme_bg_color, 0.45);
+}
+
+placessidebar,
+stacksidebar {
+    background-color: @theme_bg_color;
+}
+
+/* Xfce 4.20 GTK4 bits */
+.xfce4-panel {
+    background-color: @theme_bg_color;
+}
+
+.tasklist button:checked {
+    box-shadow: inset 0 -2px @accent_bg_color;
+}

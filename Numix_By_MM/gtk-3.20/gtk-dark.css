@@ -1,1 +1,6 @@
-@import url("resource:///org/numixproject/gtk-3.20/dist/gtk-dark.css");
+/* Numix_By_MM - GTK 3.24 dark variant / Xfce 4.20.
+ * See gtk.css: loaded from dist/ so it stays editable, and the shared
+ * dist/xfce-4.20.css layer is colour-token driven so it covers both variants.
+ */
+@import url("dist/gtk-dark.css");
+@import url("dist/xfce-4.20.css");
